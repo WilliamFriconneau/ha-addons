@@ -1,0 +1,8 @@
+This repository bundles several independent add-ons. Each add-on folder keeps the
+license of its own project, given in the LICENSE file of that folder:
+
+- pensine/LICENSE
+- mailcp/LICENSE
+- admin_panels/LICENSE
+
+There is no single license for the repository as a whole.
