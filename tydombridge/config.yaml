@@ -1,0 +1,91 @@
+name: TydomBridge
+version: "3.4.1"
+slug: tydombridge
+description: Delta Dore Tydom gateway (Tyxal+ alarm, covers) to Home Assistant over MQTT, independent of HA Core
+url: https://github.com/WilliamFriconneau/tydom-mqtt-bridge
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+# The run script is PID 1 and restarts the bridge itself (the bridge exits on
+# purpose to recover from a stuck Tydom or MQTT link).
+init: false
+# Host network: reach the gateway on the local network and Mosquitto on
+# 127.0.0.1:1883 without Docker's NAT in the way.
+host_network: true
+# /config = the add-on's own folder (/addon_configs/<slug>): alarm state, audit
+# log, activity log. Included in Home Assistant backups.
+map:
+  - addon_config:rw
+# Read-only page in the sidebar (connections, devices, gateway).
+ingress: true
+ingress_port: 8092
+panel_icon: mdi:lan-connect
+panel_title: Tydom
+ports:
+  8092/tcp: 8092
+ports_description:
+  8092/tcp: Diagnostic API (read only; /api/health without password)
+# The Supervisor restarts the add-on if the health endpoint stops answering.
+watchdog: "http://[HOST]:[PORT:8092]/api/health"
+options:
+  tydom_mac: ""
+  tydom_password: ""
+  tydom_hosts: ""
+  alarm_name: "Alarme"
+  alarm_pin: ""
+  alarm_zones_home: "1"
+  alarm_zones_night: "1,2"
+  alarm_zones_away: ""
+  alarm_force_arm: true
+  alarm_force_arm_always: false
+  alarm_maintenance_code: ""
+  cover_slow: "off"
+  cover_slow_only: ""
+  mqtt_host: "127.0.0.1"
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_password: ""
+  mqtt_topic_prefix: "tydombridge"
+  fire_reflex: true
+  smoke_detectors: ""
+  healthcheck_url: ""
+  healthcheck_ha_url: ""
+  log_level: info
+schema:
+  tydom_mac: match(^[0-9A-Fa-f]{12}$)
+  tydom_password: password
+  # Comma-separated gateway addresses, tried in order on every connect.
+  tydom_hosts: str
+  alarm_name: str
+  alarm_pin: password
+  alarm_zones_home: str?
+  alarm_zones_night: str?
+  alarm_zones_away: str?
+  alarm_force_arm: bool
+  # Arm with FORCED_ON straight away (no refusal beep); a defect or an open
+  # issue is then announced through the "degraded mode" sensor.
+  alarm_force_arm_always: bool?
+  # Code for the maintenance button (installer or advanced user code); empty =
+  # alarm_pin. The panel refuses maintenance with a plain user code.
+  alarm_maintenance_code: password?
+  # Quieter full moves: off, down (DOWN_SLOW) or all (UP_SLOW too).
+  cover_slow: list(off|down|all)?
+  # Comma-separated cover names it applies to; empty = every cover.
+  cover_slow_only: str?
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_user: str
+  mqtt_password: password
+  mqtt_topic_prefix: str
+  # Open every cover on a confirmed fire, without Home Assistant.
+  fire_reflex: bool
+  # zigbee2mqtt names of the smoke detectors (comma-separated).
+  smoke_detectors: str?
+  # External "dead man's switch" (e.g. healthchecks.io): pinged every minute
+  # while the bridge is connected to both the gateway and MQTT.
+  healthcheck_url: password?
+  # Second check: pinged every minute while HA Core answers.
+  healthcheck_ha_url: password?
+  log_level: list(error|warn|info|debug|trace)
