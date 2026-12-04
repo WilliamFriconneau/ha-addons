@@ -23,7 +23,7 @@ Or use this button:
 
 The mailCP image downloads its released binaries from the releases of
 [mailcp](https://github.com/WilliamFriconneau/mailcp). The TydomBridge image downloads its released binaries from the releases of
-[tydom-mqtt-bridge](https://github.com/WilliamFriconneau/tydom-mqtt-bridge). Admin Panels is built from the sources in its folder
+[TydomBridge](https://github.com/WilliamFriconneau/tydombridge). Admin Panels is built from the sources in its folder
 ([ha-admin-panels](https://github.com/WilliamFriconneau/ha-admin-panels)).
 
 ## License

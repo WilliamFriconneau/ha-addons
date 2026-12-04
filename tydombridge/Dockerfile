@@ -10,7 +10,7 @@ RUN apk add --no-cache curl jq \
       aarch64) SHORT=linux-arm64 ;; \
       *) echo "unsupported architecture ${BUILD_ARCH}" >&2; exit 1 ;; \
     esac \
- && base="https://github.com/WilliamFriconneau/tydom-mqtt-bridge/releases/download/v${TYDOMBRIDGE_VERSION}" \
+ && base="https://github.com/WilliamFriconneau/tydombridge/releases/download/v${TYDOMBRIDGE_VERSION}" \
  && cd /tmp && curl -fsSLO "${base}/SHA256SUMS" && curl -fsSLO "${base}/tydombridge-${SHORT}" \
  && grep " tydombridge-${SHORT}\$" SHA256SUMS | sha256sum -c - \
  && install -m 0755 "tydombridge-${SHORT}" /usr/bin/tydombridge \

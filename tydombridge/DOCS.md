@@ -32,4 +32,4 @@ beside Home Assistant Core, so the alarm, the covers and the fire reflex keep wo
 The alarm state, the audit log and the activity log are kept in `/addon_configs/<slug>` and included in Home Assistant
 backups.
 
-Source and documentation: https://github.com/WilliamFriconneau/tydom-mqtt-bridge
+Source and documentation: https://github.com/WilliamFriconneau/tydombridge

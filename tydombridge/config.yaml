@@ -2,7 +2,7 @@ name: TydomBridge
 version: "3.4.1"
 slug: tydombridge
 description: Delta Dore Tydom gateway (Tyxal+ alarm, covers) to Home Assistant over MQTT, independent of HA Core
-url: https://github.com/WilliamFriconneau/tydom-mqtt-bridge
+url: https://github.com/WilliamFriconneau/tydombridge
 arch:
   - amd64
   - aarch64
